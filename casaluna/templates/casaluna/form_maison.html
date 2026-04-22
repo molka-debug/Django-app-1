@@ -1,0 +1,100 @@
+{% extends 'casaluna/base.html' %}
+{% block title %}{{ action }} – CasaLuna{% endblock %}
+{% block content %}
+<div class="container" style="max-width:700px">
+  <a href="{% url 'liste_maisons' %}"
+     class="text-muted text-decoration-none">
+    <i class="bi bi-arrow-left me-1"></i>
+    Retour</a>
+  <div class="form-card mt-3">
+    <h4 class="fw-bold mb-4">
+      <i class="bi bi-house-add
+         text-danger me-2"></i>
+      {{ action }} une Maison</h4>
+    <form method="post"
+          enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label fw-semibold">
+            Propriétaire</label>
+          {{ form.proprietaire }}
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">
+            Titre</label>
+          {{ form.titre }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">
+            Type</label>
+          {{ form.type_logement }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">
+            Ville</label>
+          {{ form.ville }}
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">
+            Adresse</label>
+          {{ form.adresse }}
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">
+            Description</label>
+          {{ form.description }}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">
+            Prix / nuit (DT)</label>
+          {{ form.prix_nuit }}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">
+            Chambres</label>
+          {{ form.nb_chambres }}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">
+            Capacité</label>
+          {{ form.capacite }}
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-image
+               text-danger"></i>
+            Photo de la maison</label>
+          {{ form.image }}
+          {% if maison and maison.image %}
+            <img src="{{ maison.image.url }}"
+              style="height:80px;margin-top:8px;
+                     border-radius:8px">
+          {% endif %}
+          <div class="form-text">
+            JPG, PNG – max 5 Mo</div>
+        </div>
+        <div class="col-12">
+          <div class="form-check">
+            {{ form.disponible }}
+            <label class="form-check-label
+              fw-semibold">
+              Disponible à la location</label>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="d-flex gap-3">
+        <button type="submit"
+                class="btn btn-save">
+          <i class="bi bi-check-circle
+             me-1"></i>
+          {{ action }}</button>
+        <a href="{% url 'liste_maisons' %}"
+           class="btn btn-light">
+          Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

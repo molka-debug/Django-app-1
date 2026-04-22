@@ -1,0 +1,33 @@
+{% extends 'casaluna/base.html' %}
+{% block title %}Supprimer{% endblock %}
+{% block content %}
+<div class="container" style="max-width:450px">
+  <div class="form-card text-center mt-3">
+    <div class="mb-3">
+      <i class="bi bi-exclamation-triangle-fill
+         text-danger"
+         style="font-size:3rem"></i>
+    </div>
+    <h5 class="fw-bold">
+      Confirmer la suppression</h5>
+    <p class="text-muted">
+      Supprimer {{ type }} :
+      <strong>{{ objet }}</strong> ?<br>
+      <small>Action irréversible.</small>
+    </p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="d-flex gap-3
+                  justify-content-center">
+        <button type="submit"
+                class="btn btn-danger px-4">
+          <i class="bi bi-trash me-1"></i>
+          Supprimer</button>
+        <a href="javascript:history.back()"
+           class="btn btn-light px-4">
+          Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

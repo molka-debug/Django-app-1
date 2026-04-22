@@ -1,0 +1,123 @@
+{% extends 'casaluna/base.html' %}
+
+{% block title %}Maisons – CasaLuna{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="section-title fw-bold mb-0">Toutes les maisons</h4>
+
+    <a href="{% url 'ajouter_maison' %}" class="btn btn-airbnb">
+      <i class="bi bi-plus-lg me-1"></i>
+      Nouvelle annonce
+    </a>
+  </div>
+
+  {% if maisons %}
+
+  <!-- Table -->
+  <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+
+    <table class="table table-custom table-hover mb-0">
+
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Photo</th>
+          <th>Titre</th>
+          <th>Ville</th>
+          <th>Propriétaire</th>
+          <th>Prix/nuit</th>
+          <th>Statut</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for m in maisons %}
+        <tr>
+
+          <!-- ID -->
+          <td>{{ m.pk }}</td>
+
+          <!-- Image -->
+          <td>
+            {% if m.image %}
+              <img src="{{ m.image.url }}"
+                   style="width:50px;height:38px;object-fit:cover;border-radius:6px;">
+            {% else %}
+              <i class="bi bi-house text-muted"></i>
+            {% endif %}
+          </td>
+
+          <!-- Infos -->
+          <td class="fw-semibold">{{ m.titre }}</td>
+          <td>{{ m.ville }}</td>
+
+          <!-- Propriétaire -->
+          <td>
+            {{ m.proprietaire }}
+          </td>
+
+          <!-- Prix -->
+          <td class="fw-bold text-danger">
+            {{ m.prix_nuit }} DT
+          </td>
+
+          <!-- Statut -->
+          <td>
+            {% if m.disponible %}
+              <span class="badge bg-success px-3 py-2 rounded-pill">
+                Disponible
+              </span>
+            {% else %}
+              <span class="badge bg-secondary px-3 py-2 rounded-pill">
+                Indisponible
+              </span>
+            {% endif %}
+          </td>
+
+          <!-- Actions -->
+          <td class="text-center">
+            <div class="btn-group btn-group-sm">
+
+              <a href="{% url 'detail_maison' m.pk %}"
+                 class="btn btn-outline-primary">
+                <i class="bi bi-eye"></i>
+              </a>
+
+              <a href="{% url 'modifier_maison' m.pk %}"
+                 class="btn btn-outline-warning">
+                <i class="bi bi-pencil"></i>
+              </a>
+
+              <a href="{% url 'supprimer_maison' m.pk %}"
+                 class="btn btn-outline-danger">
+                <i class="bi bi-trash"></i>
+              </a>
+
+            </div>
+          </td>
+
+        </tr>
+        {% endfor %}
+      </tbody>
+
+    </table>
+
+  </div>
+
+  {% else %}
+
+  <!-- Empty state -->
+  <div class="text-center py-5">
+    <i class="bi bi-house-x text-secondary" style="font-size:3rem;"></i>
+    <p class="mt-3 text-muted">Aucune maison disponible.</p>
+  </div>
+
+  {% endif %}
+
+</div>
+{% endblock %}
